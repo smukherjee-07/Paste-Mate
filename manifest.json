@@ -1,5 +1,9 @@
 {
     "action":  {
+        "default_icon": {
+            "16": "assets/icon16.png",
+            "32": "assets/icon32.png"
+        },
                    "default_popup":  "popup.html"
                },
     "background":  {
@@ -20,6 +24,12 @@
                         ],
     "description":  "A local-first browser extension for copy and paste protection with a persistent text scratchpad.",
     "homepage_url":  "https://github.com/smukherjee-07/Paste-Mate",
+        "icons": {
+        "16": "assets/icon16.png",
+        "32": "assets/icon32.png",
+        "48": "assets/icon48.png",
+        "128": "assets/icon128.png"
+    },
     "manifest_version":  3,
     "name":  "Paste Mate",
     "options_ui":  {
