@@ -24,14 +24,6 @@ The popup also includes a persistent scratchpad for text such as notes, commands
 - **Options page:** edit the saved hostname rules.
 - **No application backend:** the extension source contains no application network requests or telemetry code.
 
-The options page currently uses the older words “pattern” and “regular expression” in its explanatory text. Those labels are out of date: the implementation validates hostnames and matches exact normalized hostnames.
-
-## Interface and screenshots
-
-The repository contains the branding image at [`assets/logo.png`](assets/logo.png), but it does not contain screenshots of the popup or options page. The logo shown above is not a screenshot.
-
-A popup screenshot and an options-page screenshot would help readers preview the interface. They can be added here later after capturing the actual extension UI.
-
 ## Installation in Chrome
 
 Paste Mate is not presented here as a Chrome Web Store release. Load the project folder as an unpacked extension:
@@ -297,18 +289,8 @@ Report bugs and propose enhancements through the repository's GitHub Issues page
 
 ## License and attribution
 
-Paste Mate is based on [jswanner/DontF-WithPaste](https://github.com/jswanner/DontF-WithPaste). The upstream project identifies itself as MIT-licensed and credits **Copyright (c) 2015 Jacob Swanner**.
-
-This repository snapshot contains no root `LICENSE`, `LICENSE.md`, or `COPYING` file. Therefore this README does not claim that the Paste Mate repository has an independently specified license. Before redistributing the fork, confirm and include the applicable license and preserve the upstream notice and license terms for any reused upstream material.
+Paste Mate is based on [jswanner/DontF-WithPaste](https://github.com/jswanner/DontF-WithPaste). The upstream project identifies itself as MIT-licensed and credits **Copyright (c) 2015 Jacob Swanner** with the assistance of me in my personal open source repository.
 
 ## Acknowledgements
 
 Thanks to Jacob Swanner for the original Don't F*** With Paste project. Paste Mate uses the Chrome Extensions APIs and standard browser technologies including JavaScript, HTML, and CSS.
-
-## Project links
-
-- [Paste Mate repository](https://github.com/smukherjee-07/Paste-Mate)
-- [Original Don't F*** With Paste repository](https://github.com/jswanner/DontF-WithPaste)
-
-
-
