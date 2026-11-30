@@ -19,19 +19,19 @@
     <input id="paste-element" aria-label="3. Element paste listener" type="text" />
 
     <p>4. Paste: document bubble-phase listener calls preventDefault.</p>
-    <input aria-label="4. Document bubble paste listener" type="text" />
+    <input id="paste-doc-bubble" aria-label="4. Document bubble paste listener" type="text" />
 
     <p>5. Paste: document capture-phase listener from the head script calls preventDefault.</p>
-    <input aria-label="5. Document capture paste listener" type="text" />
+    <input id="paste-doc-capture" aria-label="5. Document capture paste listener" type="text" />
 
     <p>6. Paste: window capture-phase listener from the head script calls preventDefault.</p>
-    <input aria-label="6. Window capture paste listener" type="text" />
+    <input id="paste-window-capture" aria-label="6. Window capture paste listener" type="text" />
 
     <p>7. Paste: keydown handler blocks Ctrl/Cmd+V.</p>
-    <input aria-label="7. Keyboard paste blocked" type="text" />
+    <input id="paste-keydown" aria-label="7. Keyboard paste blocked" type="text" />
 
     <p>8. Paste: beforeinput handler blocks insertFromPaste.</p>
-    <input aria-label="8. beforeinput paste blocked" type="text" />
+    <input id="paste-beforeinput" aria-label="8. beforeinput paste blocked" type="text" />
 
     <p>9a. Cut: control input with no blocking.</p>
     <input aria-label="9a. Cut control" type="text" value="Cut control text" />
@@ -40,11 +40,11 @@
     <p>9c. Cut: element cut listener calls preventDefault.</p>
     <input id="cut-element" aria-label="9c. Element cut listener" type="text" value="Element cut text" />
     <p>9d. Cut: document bubble-phase listener calls preventDefault.</p>
-    <input aria-label="9d. Document bubble cut listener" type="text" value="Document bubble cut text" />
+    <input id="cut-doc-bubble" aria-label="9d. Document bubble cut listener" type="text" value="Document bubble cut text" />
     <p>9e. Cut: document capture-phase listener from the head script calls preventDefault.</p>
-    <input aria-label="9e. Document capture cut listener" type="text" value="Document capture cut text" />
+    <input id="cut-doc-capture" aria-label="9e. Document capture cut listener" type="text" value="Document capture cut text" />
     <p>9f. Cut: window capture-phase listener from the head script calls preventDefault.</p>
-    <input aria-label="9f. Window capture cut listener" type="text" value="Window capture cut text" />
+    <input id="cut-window-capture" aria-label="9f. Window capture cut listener" type="text" value="Window capture cut text" />
 
     <p>10. Copy-out: this paragraph blocks copy. Select its text and copy it.</p>
     <p id="copy-out" oncopy="return false">Copy-out test text: try to copy this paragraph into the neutral input below.</p>
@@ -55,6 +55,6 @@
     <p id="informational">Try right-clicking or selecting this text: contextmenu and selectstart are prevented here.</p>
 
     <p>12. Cross-origin iframe cases 2 and 3 (second server/port required).</p>
-    <iframe title="Cross-origin paste cases" width="600" height="180" src="http://localhost:8001/test/lab-frame.html"></iframe>
+    <iframe title="Cross-origin paste cases" width="600" height="180" src="http://127.0.0.1:8001/test/lab-frame.html"></iframe>
   </body>
 </html>
