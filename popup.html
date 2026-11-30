@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link href="styles.css" rel="stylesheet" type="text/css" />
+    <script src="popup.js" type="module"></script>
+  </head>
+  <body class="popup">
+    <header class="brandbar">
+      <span class="brandmark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5.5h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2Z"/><path d="M9 5.5V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M9 11h6M9 15h6"/></svg>
+      </span>
+      <div class="brand-copy"><strong>Paste Mate</strong><span>Your private scratchpad</span></div>
+      <span id="scratchpad-status" class="save-status" role="status" aria-live="polite">Loading…</span>
+    </header>
+
+    <main>
+      <section class="scratchpad" aria-labelledby="scratchpad-heading">
+        <div class="section-heading">
+          <div>
+            <h1 id="scratchpad-heading">Scratchpad</h1>
+            <p>Keep useful text close at hand.</p>
+          </div>
+          <span id="scratchpad-count" class="character-count">0 characters</span>
+        </div>
+        <textarea id="scratchpad-text" aria-label="Scratchpad text" placeholder="Paste or write something…" rows="7" disabled></textarea>
+        <div class="scratchpad-actions">
+          <button id="scratchpad-copy" class="button button-primary" type="button" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy
+          </button>
+          <button id="scratchpad-select" class="button button-secondary" type="button" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14M10 3v14M14 3v14"/><path d="M3 6h14M3 10h14M3 14h14"/></svg>Select all
+          </button>
+          <button id="scratchpad-clear" class="button button-quiet" type="button" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2m3 0-.7 10H5.7L5 6m3 3v4m4-4v4"/></svg>Clear
+          </button>
+        </div>
+        <span id="scratchpad-copy-status" class="copy-status" role="status" aria-live="polite"></span>
+      </section>
+
+      <section class="site-card" aria-labelledby="site-heading">
+        <div class="site-copy">
+          <span class="eyebrow">WEBSITE PROTECTION</span>
+          <h2 id="site-heading">This site</h2>
+          <p id="site-host" class="site-host">Checking current page…</p>
+          <p id="site-status" class="site-status" role="status" aria-live="polite"></p>
+        </div>
+        <button id="site-toggle" class="site-switch" type="button" role="switch" aria-checked="false" aria-label="Enable protection for this site" disabled>
+          <span class="switch-thumb"></span>
+          <span id="site-toggle-label">Off</span>
+        </button>
+      </section>
+
+      <details class="rules-panel">
+        <summary>
+          <span>Website rules</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+        </summary>
+        <form class="form">
+          <div class="rules-intro">
+            <p>Add or edit exact hostnames where copy, cut and paste should work normally.</p>
+            <p class="rule-hint">Subdomains need their own rule.</p>
+          </div>
+          <ul class="container"></ul>
+          <button class="add button button-secondary" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>Add current hostname
+          </button>
+          <p class="options-link">Manage all rules in the <a class="options" href="#">options page</a>.</p>
+          <div class="rules-footer">
+            <span id="rules-status" role="status" aria-live="polite"></span>
+            <button class="button button-primary" type="submit">Save</button>
+            <button class="cancel button button-secondary" type="button">Cancel</button>
+          </div>
+        </form>
+      </details>
+    </main>
+
+    <template id="existing">
+      <li>
+        <input class="input" type="text" aria-label="Hostname rule" />
+        <button class="delete icon-button" type="button" aria-label="Remove hostname rule" title="Remove rule">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+        </button>
+      </li>
+    </template>
+
+    <template id="new">
+      <li><input class="input" type="text" aria-label="Hostname rule" /></li>
+    </template>
+  </body>
+</html>
