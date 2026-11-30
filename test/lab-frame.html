@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Cross-origin paste cases</title>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('element-listener').addEventListener('paste', event => event.preventDefault());
+      });
+    </script>
+  </head>
+  <body>
+    <p>12a. Iframe: inline onpaste returns false.</p>
+    <input aria-label="12a. Iframe inline paste blocked" type="text" onpaste="return false" />
+    <p>12b. Iframe: element paste listener calls preventDefault.</p>
+    <input id="element-listener" aria-label="12b. Iframe element paste listener" type="text" />
+  </body>
+</html>
