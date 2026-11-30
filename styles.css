@@ -73,23 +73,18 @@ body.popup {
 
 .brandmark {
   align-items: center;
-  background: #eaf1ff;
-  border-radius: 10px;
-  color: #315fd2;
   display: flex;
-  height: 34px;
+  flex: 0 0 42px;
+  height: 42px;
   justify-content: center;
-  width: 34px;
+  width: 42px;
 }
 
-.brandmark svg {
-  fill: none;
-  height: 20px;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.6;
-  width: 20px;
+.brandmark img {
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
 }
 
 .brand-copy {
