@@ -6,20 +6,25 @@ try {
   runtime = window.chrome.runtime;
 }
 
-const forceBrowserDefault = function(e){
-  e.stopImmediatePropagation();
-  return true;
+let active = false;
+
+const forceBrowserDefault = function(event) {
+  if (active) {
+    event.stopImmediatePropagation();
+  }
 };
 
-runtime.onMessage.addListener(({ active }) => {
-  if (active) {
-    window.addEventListener('copy', forceBrowserDefault, true);
-    window.addEventListener('cut', forceBrowserDefault, true);
-    window.addEventListener('paste', forceBrowserDefault, true);
-  } else {
-    window.removeEventListener('copy', forceBrowserDefault, true);
-    window.removeEventListener('cut', forceBrowserDefault, true);
-    window.removeEventListener('paste', forceBrowserDefault, true);
+window.addEventListener('copy', forceBrowserDefault, true);
+window.addEventListener('cut', forceBrowserDefault, true);
+window.addEventListener('paste', forceBrowserDefault, true);
+
+runtime.onMessage.addListener(({ active: nextActive, recheck }) => {
+  if (recheck === true) {
+    runtime.sendMessage({ didLoad: true });
+    return;
+  }
+  if (typeof nextActive === 'boolean') {
+    active = nextActive;
   }
 });
 
